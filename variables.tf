@@ -30,7 +30,7 @@ variable "public_key_path" {
 variable "ec2_instance_type" {
   description = "EC2 instance type for the app"
   type        = string
-  default     = "t3.nano"
+  default     = "t3.micro"
 }
 
 variable "app_port" {
@@ -69,15 +69,16 @@ variable "db_allocated_storage" {
   default     = 20
 }
 
-variable "db_engine_version" {
-  description = "MySQL engine version for RDS"
-  type        = string
-  default     = "8.0.35"
-}
-
 # S3 path to your app JAR
 variable "app_jar_s3_key" {
   description = "S3 key object path for the Spring Boot JAR in the storage bucket"
   type        = string
   default     = "app/app.jar"
 }
+
+variable "app_jar_local_path" {
+  description = "Local path to the built Spring Boot JAR on the machine running Terraform"
+  type        = string
+  default     = "artifacts/app.jar"
+}
+
